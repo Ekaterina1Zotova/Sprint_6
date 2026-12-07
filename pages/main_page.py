@@ -31,10 +31,7 @@ class MainPage(BasePage):
     def click_yandex_logo(self):
         self.click(Loc.YANDEX_LOGO)
 
-    @allure.step('Ожидаем, что в адресе появится «{part}»')
-    def wait_url_contains(self, part):
-        return super().wait_url_contains(part)
-
+    @allure.step('Проверяем, что открыта главная страница')
     def is_on_main_page(self):
-        return self.driver.current_url == MAIN_PAGE_URL
+        return self.get_current_url() == MAIN_PAGE_URL
 

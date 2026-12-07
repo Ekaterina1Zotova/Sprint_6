@@ -1,15 +1,20 @@
 import allure
 import pytest
-from data.order_data import FAQ_QUESTION_INDEXES
-from pages.main_page import MainPage
 
-@allure.feature('Раздел «Вопросы о важном»')
-class TestQuestions:
-    @allure.title('Вопрос №{index} открывает свой текст ответа')
-    @pytest.mark.parametrize('index', FAQ_QUESTION_INDEXES)
-    def test_faq_opens_answer(self, driver, index):
-        main_page = MainPage(driver)
-        main_page.open_main_page()
+from data.order_data import FAQ_ANSWERS
+
+
+@allure.feature('Вопросы о важном')
+class TestFaq:
+
+    @allure.title('Открывается правильный текст ответа на вопрос №{index}')
+    @pytest.mark.parametrize('index, expected_answer', list(enumerate(FAQ_ANSWERS)))
+    def test_faq_opens_correct_answer(self, main_page, index, expected_answer):
         main_page.click_question(index)
-        answer = main_page.get_answer_text(index)
-        assert answer.strip() != '', 'Ответ должен быть непустым'
+        actual_answer = main_page.get_answer_text(index)
+
+        assert actual_answer == expected_answer, (
+            f'Текст ответа на вопрос №{index} не совпал с ожидаемым.\n'
+            f'Ожидали: {expected_answer!r}\n'
+            f'Получили: {actual_answer!r}'
+        )
