@@ -1,7 +1,6 @@
 import allure
 import pytest
 from data.order_data import ORDER_DATA
-from pages.main_page import MainPage
 from pages.order_page import OrderPage
 
 
@@ -13,11 +12,9 @@ class TestOrder:
         ('top', ORDER_DATA[0]),
         ('bottom', ORDER_DATA[1]),
     ], ids=['верх страницы, набор 1', 'низ страницы, набор 2'])
-    def test_positive_order_flow(self, driver, entry_point, order_data):
-        main_page = MainPage(driver)
+    def test_positive_order_flow(self, driver, main_page, entry_point, order_data):
         order_page = OrderPage(driver)
 
-        main_page.open_main_page()
         main_page.click_order_button(entry_point)
 
         order_page.fill_personal_info(order_data)
@@ -25,4 +22,3 @@ class TestOrder:
         order_page.confirm_order()
 
         assert order_page.is_success_modal_visible(), 'Окно об успешном заказе не появилось'
-

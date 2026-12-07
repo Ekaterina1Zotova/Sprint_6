@@ -1,11 +1,8 @@
 import allure
-from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.wait import WebDriverWait
+from selenium.common.exceptions import TimeoutException
 from locators.order_page_locators import OrderPageLocators as Loc
 from pages.base_page import BasePage
-from selenium.common.exceptions import TimeoutException
 
 
 class OrderPage(BasePage):
@@ -23,10 +20,7 @@ class OrderPage(BasePage):
         for attempt in range(2):
             self.set_text(Loc.METRO_INPUT, station)
             try:
-                suggestion = WebDriverWait(self.driver, 10).until(
-                    EC.visibility_of_element_located(Loc.metro_suggestion(station))
-                )
-                suggestion.click()
+                self.wait_for_visible(Loc.metro_suggestion(station), timeout=10).click()
                 return
             except TimeoutException:
                 if attempt == 1:
@@ -49,3 +43,4 @@ class OrderPage(BasePage):
     @allure.step('Проверяем окно «Заказ оформлен»')
     def is_success_modal_visible(self):
         return self.is_visible(Loc.SUCCESS_HEADER, timeout=10)
+

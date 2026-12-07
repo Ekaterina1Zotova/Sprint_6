@@ -4,8 +4,19 @@ from selenium.webdriver.common.by import By
 class MainPageLocators:
     SAMOKAT_LOGO = (By.XPATH, './/img[@alt="Scooter"]')
     YANDEX_LOGO = (By.XPATH, './/img[@alt="Yandex"]')
-    ORDER_BUTTON_TOP = (By.XPATH, '(//button[text()="Заказать"])[1]')
-    ORDER_BUTTON_BOTTOM = (By.XPATH, '(//button[text()="Заказать"])[2]')
+
+    # Верхняя кнопка «Заказать» — в шапке
+    ORDER_BUTTON_TOP = (
+        By.XPATH,
+        '//div[contains(@class, "Header_Nav")]//button[text()="Заказать"]'
+    )
+
+    # Нижняя кнопка «Заказать» — в блоке «Как это работает»
+    ORDER_BUTTON_BOTTOM = (
+        By.XPATH,
+        '//div[contains(@class, "Home_FinishButton")]//button[text()="Заказать"]'
+    )
+
     COOKIE_BUTTON = (By.ID, 'rcc-confirm-button')
 
     @staticmethod
